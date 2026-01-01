@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LeetCode Daily Challenge – Full Range</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #0f172a, #020617);
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .app {
+        background: #020617;
+        padding: 30px;
+        border-radius: 12px;
+        width: 360px;
+        text-align: center;
+        box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    }
+
+    h1 {
+        margin-bottom: 10px;
+    }
+
+    .day {
+        color: #38bdf8;
+        font-size: 18px;
+        margin-bottom: 12px;
+    }
+
+    .difficulty {
+        font-size: 22px;
+        font-weight: bold;
+        margin: 15px 0;
+    }
+
+    .easy { color: #22c55e; }
+    .medium { color: #facc15; }
+    .hard { color: #ef4444; }
+
+    button {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        background: #2563eb;
+        color: white;
+        margin-top: 15px;
+    }
+
+    button:hover {
+        background: #1d4ed8;
+    }
+
+    a {
+        display: block;
+        margin-top: 15px;
+        color: #38bdf8;
+        text-decoration: none;
+        font-size: 14px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="app">
+    <h1>🔥 LeetCode Daily</h1>
+    <div class="day" id="day">Day: 1</div>
+    <div class="difficulty" id="difficulty">Easy</div>
+    <div id="question"></div>
+    <a id="link" target="_blank"></a>
+    <button onclick="nextQuestion()">Next Daily Question</button>
+</div>
+
+<script>
+    let day = localStorage.getItem("leetcode_day")
+        ? parseInt(localStorage.getItem("leetcode_day"))
+        : 1;
+
+    function random(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function nextQuestion() {
+        let difficulty, questionNumber;
+
+        if (day % 4 === 1) {
+            difficulty = "Easy";
+            questionNumber = random(1, 800);
+        } 
+        else if (day % 4 === 2 || day % 4 === 3) {
+            difficulty = "Medium";
+            questionNumber = random(801, 2300);
+        } 
+        else {
+            difficulty = "Hard";
+            questionNumber = random(2301, 3500);
+        }
+
+        document.getElementById("day").innerText = "Day: " + day;
+
+        const diffDiv = document.getElementById("difficulty");
+        diffDiv.innerText = difficulty;
+        diffDiv.className = "difficulty " + difficulty.toLowerCase();
+
+        document.getElementById("question").innerText =
+            "LeetCode Question ID: " + questionNumber;
+
+        const link = document.getElementById("link");
+        link.innerText = "Open Question on LeetCode";
+        link.href = "https://leetcode.com/problems/";
+
+        day++;
+        localStorage.setItem("leetcode_day", day);
+    }
+
+    nextQuestion();
+</script>
+
+</body>
+</html>
